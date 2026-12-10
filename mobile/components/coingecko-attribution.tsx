@@ -7,11 +7,13 @@ const COINGECKO_REFERRAL_URL = 'https://www.coingecko.com?utm_source=secondlook&
 interface CoinGeckoAttributionProps {
   label?: string
   align?: 'left' | 'center' | 'right'
+  variant?: 'dark' | 'light'
 }
 
 export function CoinGeckoAttribution({
   label = 'Data provided by CoinGecko',
   align = 'right',
+  variant = 'dark',
 }: CoinGeckoAttributionProps) {
   return (
     <Pressable
@@ -24,7 +26,9 @@ export function CoinGeckoAttribution({
         align === 'left' && styles.left,
       ]}
     >
-      <Text style={styles.text}>{label}</Text>
+      <Text style={[styles.text, variant === 'light' ? styles.textLight : styles.textDark]}>
+        {label}
+      </Text>
     </Pressable>
   )
 }
@@ -41,9 +45,14 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   text: {
-    color: THEME.textMuted,
     fontSize: 11,
     fontWeight: '600',
     textDecorationLine: 'underline',
+  },
+  textDark: {
+    color: THEME.blue,
+  },
+  textLight: {
+    color: THEME.blueDark,
   },
 })

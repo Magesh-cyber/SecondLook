@@ -29,33 +29,33 @@ interface SecondLookCardProps {
   onClose: () => void
 }
 
-const VERDICT_PALETTE: Record<VerdictType, { bg: string; border: string; text: string; subtitle: string }> = {
+const VERDICT_PALETTE: Record<VerdictType, { badgeBg: string; badgeBorder: string; badgeText: string; subtitle: string }> = {
   SAFE: {
-    bg: 'rgba(16, 185, 129, 0.12)',
-    border: 'rgba(16, 185, 129, 0.4)',
-    text: '#34D399',
+    badgeBg: THEME.emeraldBadgeBg,
+    badgeBorder: THEME.emerald,
+    badgeText: THEME.emeraldDark,
     subtitle: 'Liquidity, pool age, and mint checks look healthy.',
   },
   WATCH: {
-    bg: 'rgba(245, 158, 11, 0.12)',
-    border: 'rgba(245, 158, 11, 0.45)',
-    text: '#FCD34D',
+    badgeBg: THEME.amberBadgeBg,
+    badgeBorder: THEME.amberDark,
+    badgeText: THEME.amberDark,
     subtitle: 'Proceed carefully — review the warnings below.',
   },
   AVOID: {
-    bg: 'rgba(239, 68, 68, 0.12)',
-    border: 'rgba(239, 68, 68, 0.45)',
-    text: '#FCA5A5',
+    badgeBg: THEME.crimsonBadgeBg,
+    badgeBorder: THEME.crimson,
+    badgeText: THEME.crimsonDark,
     subtitle: 'High risk detected — consider skipping this entry.',
   },
 }
 
 const STATUS_BADGE: Record<CheckStatus, { label: string; color: string; bg: string }> = {
-  pass: { label: 'PASS', color: '#34D399', bg: THEME.emeraldSoft },
-  warn: { label: 'WARN', color: '#FBBF24', bg: THEME.amberSoft },
-  fail: { label: 'RISK', color: '#F87171', bg: THEME.roseSoft },
-  info: { label: 'INFO', color: '#38BDF8', bg: THEME.skySoft },
-  unknown: { label: 'N/A', color: '#94A3B8', bg: 'rgba(148, 163, 184, 0.12)' },
+  pass: { label: 'PASS', color: THEME.emeraldDark, bg: THEME.emeraldBadgeBg },
+  warn: { label: 'WARN', color: THEME.amberDark, bg: THEME.amberBadgeBg },
+  fail: { label: 'RISK', color: THEME.crimsonDark, bg: THEME.crimsonBadgeBg },
+  info: { label: 'INFO', color: THEME.blueDark, bg: THEME.blueBadgeBg },
+  unknown: { label: 'N/A', color: THEME.sheetTextSecondary, bg: THEME.sheetTile },
 }
 
 function formatCompactUsd(value: number | null | undefined): string {
@@ -171,10 +171,17 @@ function SecondLookCardContent({
 
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
           {/* Verdict Banner */}
-          <View style={[styles.verdictBanner, { backgroundColor: palette.bg, borderColor: palette.border }]}>
+          <View style={styles.verdictBanner}>
             <View style={styles.verdictTopRow}>
-              <View style={[styles.verdictPill, { borderColor: palette.border }]}>
-                <Text style={[styles.verdictPillText, { color: palette.text }]}>{result.verdict}</Text>
+              <View
+                style={[
+                  styles.verdictPill,
+                  { backgroundColor: palette.badgeBg, borderColor: palette.badgeBorder },
+                ]}
+              >
+                <Text style={[styles.verdictPillText, { color: palette.badgeText }]}>
+                  {result.verdict}
+                </Text>
               </View>
               <Text style={styles.queryTag} numberOfLines={1}>
                 {result.query_type === 'mint' ? ellipsify(result.query_extracted, 6) : `$${result.query_extracted}`}
@@ -197,8 +204,8 @@ function SecondLookCardContent({
                   </Text>
                 </View>
                 {token.dex_name ? (
-                  <View style={styles.dexBadge}>
-                    <Text style={styles.dexBadgeText}>{token.dex_name}</Text>
+                  <View style={styles.neutralBadge}>
+                    <Text style={styles.neutralBadgeText}>{token.dex_name}</Text>
                   </View>
                 ) : null}
               </View>
@@ -267,8 +274,8 @@ function SecondLookCardContent({
             <View style={styles.memoryHeaderRow}>
               <Text style={styles.sectionTitle}>Personal Wallet Memory</Text>
               {walletMemory ? (
-                <View style={styles.sourcePill}>
-                  <Text style={styles.sourcePillText}>
+                <View style={styles.neutralBadge}>
+                  <Text style={styles.neutralBadgeText}>
                     {isPreviewWallet ? 'toly.sol Preview' : 'Connected Wallet'}
                   </Text>
                 </View>
@@ -327,8 +334,8 @@ function SecondLookCardContent({
           <View style={styles.sectionCard}>
             <View style={styles.memoryHeaderRow}>
               <Text style={styles.sectionTitle}>On-Chain Verification</Text>
-              <View style={styles.devnetBadge}>
-                <Text style={styles.devnetBadgeText}>Devnet Memo</Text>
+              <View style={styles.neutralBadge}>
+                <Text style={styles.neutralBadgeText}>Devnet Memo</Text>
               </View>
             </View>
             <Text style={styles.mutedText}>Record a timestamped check via Mobile Wallet Adapter</Text>
@@ -339,7 +346,7 @@ function SecondLookCardContent({
               onPress={() => void handleLogCooldown()}
             >
               {memoPending ? (
-                <ActivityIndicator size="small" color={THEME.emeraldDark} />
+                <ActivityIndicator size="small" color={THEME.buttonText} />
               ) : (
                 <Text style={styles.memoBtnText}>
                   {account ? 'Log Safety Check On-Chain' : 'Connect Wallet & Log Check'}
@@ -364,7 +371,7 @@ function SecondLookCardContent({
             ) : null}
           </View>
 
-          <CoinGeckoAttribution align="center" label={result.attribution} />
+          <CoinGeckoAttribution align="center" label={result.attribution} variant="light" />
         </ScrollView>
       </View>
     </View>
@@ -374,18 +381,18 @@ function SecondLookCardContent({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.78)',
+    backgroundColor: 'rgba(0, 0, 0, 0.78)',
     justifyContent: 'flex-end',
   },
   backdropTap: {
     flex: 1,
   },
   sheet: {
-    backgroundColor: THEME.bg,
+    backgroundColor: THEME.sheetBg,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     borderTopWidth: 1,
-    borderColor: THEME.borderStrong,
+    borderColor: THEME.sheetBorder,
     maxHeight: '89%',
     paddingTop: 10,
     paddingHorizontal: 18,
@@ -395,7 +402,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: '#D4D4D8',
     alignSelf: 'center',
     marginBottom: 14,
   },
@@ -404,8 +411,10 @@ const styles = StyleSheet.create({
     paddingBottom: 18,
   },
   verdictBanner: {
+    backgroundColor: THEME.sheetTile,
     borderRadius: 16,
     borderWidth: 1,
+    borderColor: THEME.sheetBorder,
     padding: 14,
     gap: 8,
   },
@@ -419,7 +428,6 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 4,
-    backgroundColor: 'rgba(9, 13, 22, 0.55)',
   },
   verdictPillText: {
     fontSize: 13,
@@ -427,37 +435,39 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
   },
   queryTag: {
-    color: THEME.textPrimary,
+    color: THEME.sheetTextPrimary,
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: '700',
     flex: 1,
   },
   closeBtn: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: THEME.sheetBg,
+    borderWidth: 1,
+    borderColor: THEME.sheetBorder,
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 5,
   },
   closeBtnText: {
-    color: THEME.textPrimary,
+    color: THEME.sheetTextPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
   verdictSubtitle: {
-    color: THEME.textSecondary,
+    color: THEME.sheetTextSecondary,
     fontSize: 13,
     lineHeight: 18,
   },
   sectionCard: {
-    backgroundColor: THEME.surface,
+    backgroundColor: THEME.sheetBg,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: THEME.border,
+    borderColor: THEME.sheetBorder,
     padding: 14,
     gap: 10,
   },
   sectionTitle: {
-    color: THEME.textPrimary,
+    color: THEME.sheetTextPrimary,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -474,43 +484,45 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   tokenSymbol: {
-    color: THEME.textPrimary,
+    color: THEME.sheetTextPrimary,
     fontSize: 20,
     fontWeight: '800',
   },
   tokenName: {
-    color: THEME.textSecondary,
+    color: THEME.sheetTextSecondary,
     fontSize: 13,
     flex: 1,
   },
-  dexBadge: {
-    backgroundColor: THEME.skySoft,
+  neutralBadge: {
+    backgroundColor: THEME.sheetTile,
+    borderWidth: 1,
+    borderColor: THEME.sheetBorder,
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  dexBadgeText: {
-    color: THEME.sky,
+  neutralBadgeText: {
+    color: THEME.sheetTextSecondary,
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   mintRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: THEME.surfaceInset,
+    backgroundColor: THEME.sheetTile,
     borderWidth: 1,
-    borderColor: THEME.border,
+    borderColor: THEME.sheetBorder,
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8,
   },
   mintText: {
-    color: THEME.textSecondary,
+    color: THEME.sheetTextSecondary,
     fontSize: 12,
   },
   copyHint: {
-    color: THEME.sky,
+    color: THEME.blueDark,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -520,19 +532,19 @@ const styles = StyleSheet.create({
   },
   metricCell: {
     flex: 1,
-    backgroundColor: THEME.surfaceInset,
+    backgroundColor: THEME.sheetTile,
     borderWidth: 1,
-    borderColor: THEME.border,
+    borderColor: THEME.sheetBorder,
     borderRadius: 10,
     padding: 9,
   },
   metricLabel: {
-    color: THEME.textMuted,
+    color: THEME.sheetTextMuted,
     fontSize: 11,
     fontWeight: '600',
   },
   metricVal: {
-    color: THEME.textPrimary,
+    color: THEME.sheetTextPrimary,
     fontSize: 13,
     fontWeight: '700',
     marginTop: 3,
@@ -557,12 +569,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   checkLabel: {
-    color: THEME.textPrimary,
+    color: THEME.sheetTextPrimary,
     fontSize: 13,
     fontWeight: '600',
   },
   checkDetail: {
-    color: THEME.textSecondary,
+    color: THEME.sheetTextSecondary,
     fontSize: 12,
     marginTop: 2,
     lineHeight: 17,
@@ -573,30 +585,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  sourcePill: {
-    backgroundColor: THEME.skySoft,
-    borderRadius: 999,
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-  },
-  sourcePillText: {
-    color: THEME.sky,
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  devnetBadge: {
-    backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.borderStrong,
-    borderRadius: 999,
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-  },
-  devnetBadgeText: {
-    color: THEME.textSecondary,
-    fontSize: 11,
-    fontWeight: '600',
-  },
   memoryBody: {
     gap: 8,
   },
@@ -606,37 +594,39 @@ const styles = StyleSheet.create({
   },
   memoryStatCell: {
     flex: 1,
-    backgroundColor: THEME.surfaceInset,
+    backgroundColor: THEME.sheetTile,
     borderWidth: 1,
-    borderColor: THEME.border,
+    borderColor: THEME.sheetBorder,
     borderRadius: 10,
     padding: 9,
   },
   warningsList: {
-    backgroundColor: THEME.amberSoft,
-    borderColor: 'rgba(245, 158, 11, 0.35)',
+    backgroundColor: THEME.crimsonBadgeBg,
+    borderColor: 'rgba(220, 38, 38, 0.25)',
     borderWidth: 1,
     borderRadius: 10,
     padding: 10,
     gap: 4,
   },
   warningItemText: {
-    color: THEME.amberText,
+    color: THEME.crimsonDark,
     fontSize: 12,
     lineHeight: 17,
   },
   cleanMemoryText: {
-    color: THEME.emerald,
+    color: THEME.emeraldDark,
     fontSize: 12,
-    fontWeight: '500',
+    fontWeight: '600',
   },
   mutedText: {
-    color: THEME.textSecondary,
+    color: THEME.sheetTextSecondary,
     fontSize: 12,
     lineHeight: 17,
   },
   memoBtn: {
-    backgroundColor: THEME.emerald,
+    backgroundColor: THEME.buttonBg,
+    borderWidth: 1.5,
+    borderColor: THEME.buttonText,
     borderRadius: 12,
     paddingVertical: 13,
     paddingHorizontal: 14,
@@ -646,29 +636,31 @@ const styles = StyleSheet.create({
     opacity: 0.65,
   },
   memoBtnText: {
-    color: THEME.emeraldDark,
+    color: THEME.buttonText,
     fontSize: 14,
     fontWeight: '800',
   },
   memoStatusText: {
-    color: THEME.sky,
+    color: THEME.blueDark,
     fontSize: 12,
+    fontWeight: '500',
   },
   errorInlineText: {
-    color: THEME.roseText,
+    color: THEME.crimsonDark,
     fontSize: 12,
     lineHeight: 17,
   },
   explorerLink: {
-    backgroundColor: THEME.emeraldSoft,
+    backgroundColor: THEME.emeraldBadgeBg,
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.35)',
+    borderColor: 'rgba(5, 150, 105, 0.35)',
     borderRadius: 10,
     padding: 10,
   },
   explorerLinkText: {
-    color: '#6EE7B7',
+    color: THEME.emeraldDark,
     fontSize: 12,
     fontWeight: '600',
+    textDecorationLine: 'underline',
   },
 })

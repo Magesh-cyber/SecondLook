@@ -1,7 +1,7 @@
 import { CoinGeckoAttribution } from '@/components/coingecko-attribution'
 import { useSeekerWallet } from '@/components/seeker-wallet-provider'
 import { DEMO_MAINNET_WALLET_PRESET } from '@/constants/app-config'
-import { TABULAR_NUMS, THEME } from '@/constants/theme'
+import { GLOSSY_CARD_BORDER, TABULAR_NUMS, THEME } from '@/constants/theme'
 import { useAccountGetBalance } from '@/features/account/use-account-get-balance'
 import { fetchWalletMemory, WalletMemory } from '@/services/secondlook-api'
 import { ellipsify } from '@/utils/ellipsify'
@@ -108,8 +108,8 @@ export function WalletMemoryCard({
               onChangePreviewAddress(DEMO_MAINNET_WALLET_PRESET.address)
             }
           }}
-          trackColor={{ false: '#334155', true: THEME.emerald }}
-          thumbColor={THEME.textPrimary}
+          trackColor={{ false: '#27272A', true: THEME.buttonBg }}
+          thumbColor={previewEnabled ? THEME.buttonText : THEME.textPrimary}
         />
       </View>
 
@@ -152,7 +152,7 @@ export function WalletMemoryCard({
         </View>
       ) : memoryQuery.isPending ? (
         <View style={styles.loadingRow}>
-          <ActivityIndicator size="small" color={THEME.sky} />
+          <ActivityIndicator size="small" color={THEME.textPrimary} />
           <Text style={styles.loadingText}>
             {wakingServer ? 'Waking up SecondLook server...' : 'Loading Solana Wallet Memory...'}
           </Text>
@@ -234,7 +234,7 @@ export function WalletMemoryCard({
         </View>
       ) : null}
 
-      <CoinGeckoAttribution label={memoryQuery.data?.attribution} />
+      <CoinGeckoAttribution label={memoryQuery.data?.attribution} variant="dark" />
     </View>
   )
 }
@@ -243,8 +243,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: THEME.surface,
     borderRadius: 18,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     padding: 18,
     gap: 14,
   },
@@ -271,14 +270,13 @@ const styles = StyleSheet.create({
   solPill: {
     flexShrink: 0,
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.borderStrong,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 5,
   },
   solPillText: {
-    color: THEME.sky,
+    color: THEME.textPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -287,8 +285,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -317,8 +314,7 @@ const styles = StyleSheet.create({
   previewInput: {
     flex: 1,
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 10,
     color: THEME.textPrimary,
     paddingHorizontal: 12,
@@ -326,36 +322,32 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   applyBtn: {
-    backgroundColor: THEME.surfaceElevated,
-    borderWidth: 1,
-    borderColor: THEME.borderStrong,
+    backgroundColor: THEME.buttonBg,
     borderRadius: 10,
     paddingHorizontal: 14,
     justifyContent: 'center',
   },
   applyBtnText: {
-    color: THEME.textPrimary,
-    fontWeight: '600',
+    color: THEME.buttonText,
+    fontWeight: '700',
     fontSize: 13,
   },
   presetChip: {
     alignSelf: 'flex-start',
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 5,
   },
   presetChipText: {
-    color: THEME.sky,
+    color: THEME.blue,
     fontSize: 11,
     fontWeight: '600',
   },
   emptyState: {
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 12,
     padding: 12,
     gap: 10,
@@ -367,15 +359,13 @@ const styles = StyleSheet.create({
   },
   previewActionBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: THEME.emeraldSoft,
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.35)',
+    backgroundColor: THEME.buttonBg,
     borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
   },
   previewActionBtnText: {
-    color: THEME.emerald,
+    color: THEME.buttonText,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -390,28 +380,28 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   errorBox: {
-    backgroundColor: THEME.roseSoft,
-    borderColor: 'rgba(239, 68, 68, 0.3)',
+    backgroundColor: THEME.surfaceInset,
+    borderColor: 'rgba(239, 68, 68, 0.45)',
     borderWidth: 1,
     borderRadius: 12,
     padding: 12,
     gap: 8,
   },
   errorText: {
-    color: THEME.roseText,
+    color: THEME.crimson,
     fontSize: 12,
   },
   retryBtn: {
     alignSelf: 'flex-start',
-    backgroundColor: 'rgba(239, 68, 68, 0.22)',
+    backgroundColor: THEME.buttonBg,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
   },
   retryBtnText: {
-    color: THEME.textPrimary,
+    color: THEME.buttonText,
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   statsWrap: {
     gap: 12,
@@ -423,8 +413,7 @@ const styles = StyleSheet.create({
   metricBox: {
     flex: 1,
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 12,
     padding: 10,
   },
@@ -443,7 +432,7 @@ const styles = StyleSheet.create({
     color: THEME.emerald,
   },
   negative: {
-    color: THEME.roseText,
+    color: THEME.crimson,
   },
   holdingsRow: {
     gap: 6,
@@ -462,8 +451,7 @@ const styles = StyleSheet.create({
   },
   holdingChip: {
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -474,15 +462,15 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   warningBanner: {
-    backgroundColor: THEME.amberSoft,
+    backgroundColor: THEME.surfaceInset,
     borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.35)',
+    borderColor: 'rgba(239, 68, 68, 0.45)',
     borderRadius: 10,
     padding: 10,
     gap: 4,
   },
   warningText: {
-    color: THEME.amberText,
+    color: THEME.crimson,
     fontSize: 12,
     lineHeight: 17,
   },

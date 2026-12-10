@@ -2,7 +2,7 @@ import { useSeekerWallet } from '@/components/seeker-wallet-provider'
 import { SecondLookCard } from '@/components/secondlook-card'
 import { WalletMemoryCard } from '@/components/wallet-memory-card'
 import { DEMO_MAINNET_WALLET_PRESET, DEMO_SCENARIO_PRESETS } from '@/constants/app-config'
-import { THEME } from '@/constants/theme'
+import { GLOSSY_CARD_BORDER, THEME } from '@/constants/theme'
 import {
   consumeInitialIntent,
   finishOverlayFlow,
@@ -253,31 +253,24 @@ export default function HomeScreen() {
             />
 
             <View style={styles.presetsRow}>
-              {DEMO_SCENARIO_PRESETS.map((preset) => (
-                <Pressable
-                  key={preset.id}
-                  style={[
-                    styles.presetPill,
-                    preset.tone === 'safe' && styles.presetPillSafe,
-                    preset.tone === 'risk' && styles.presetPillRisk,
-                  ]}
-                  onPress={() => {
-                    setRawText(preset.text)
-                    setCheckError(null)
-                    void executeCheck(preset.text, false)
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.presetPillText,
-                      preset.tone === 'safe' && styles.presetTextSafe,
-                      preset.tone === 'risk' && styles.presetTextRisk,
-                    ]}
+              {DEMO_SCENARIO_PRESETS.map((preset) => {
+                const isActive = rawText.trim() === preset.text
+                return (
+                  <Pressable
+                    key={preset.id}
+                    style={[styles.presetPill, isActive && styles.presetPillActive]}
+                    onPress={() => {
+                      setRawText(preset.text)
+                      setCheckError(null)
+                      void executeCheck(preset.text, false)
+                    }}
                   >
-                    {preset.label}
-                  </Text>
-                </Pressable>
-              ))}
+                    <Text style={[styles.presetPillText, isActive && styles.presetPillTextActive]}>
+                      {preset.label}
+                    </Text>
+                  </Pressable>
+                )
+              })}
             </View>
 
             <Pressable
@@ -286,7 +279,7 @@ export default function HomeScreen() {
               onPress={() => void executeCheck(rawText, false)}
             >
               {checking ? (
-                <ActivityIndicator size="small" color={THEME.emeraldDark} />
+                <ActivityIndicator size="small" color={THEME.buttonText} />
               ) : (
                 <Text style={styles.checkBtnText}>Verify Token</Text>
               )}
@@ -380,9 +373,8 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: THEME.emeraldSoft,
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.38)',
+    backgroundColor: THEME.surface,
+    ...GLOSSY_CARD_BORDER,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -392,7 +384,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 9,
     borderWidth: 2,
-    borderColor: THEME.emerald,
+    borderColor: THEME.textPrimary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -424,8 +416,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     backgroundColor: THEME.surface,
-    borderWidth: 1,
-    borderColor: THEME.borderStrong,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 999,
     paddingHorizontal: 11,
     paddingVertical: 7,
@@ -444,8 +435,7 @@ const styles = StyleSheet.create({
   connectCard: {
     backgroundColor: THEME.surface,
     borderRadius: 18,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     padding: 18,
     gap: 10,
   },
@@ -462,8 +452,7 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: THEME.surface,
     borderRadius: 18,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     padding: 18,
     gap: 12,
   },
@@ -479,8 +468,7 @@ const styles = StyleSheet.create({
   },
   clearBtn: {
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 999,
     paddingHorizontal: 10,
     paddingVertical: 4,
@@ -492,8 +480,7 @@ const styles = StyleSheet.create({
   },
   textInput: {
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 12,
     color: THEME.textPrimary,
     padding: 12,
@@ -508,34 +495,28 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   presetPill: {
-    backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.borderStrong,
+    backgroundColor: THEME.surface,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 999,
-    paddingHorizontal: 11,
+    paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  presetPillSafe: {
-    backgroundColor: THEME.emeraldSoft,
-    borderColor: 'rgba(16, 185, 129, 0.35)',
-  },
-  presetPillRisk: {
-    backgroundColor: THEME.roseSoft,
-    borderColor: 'rgba(239, 68, 68, 0.35)',
+  presetPillActive: {
+    backgroundColor: THEME.buttonBg,
+    borderColor: THEME.buttonBg,
+    borderTopColor: THEME.buttonBg,
   },
   presetPillText: {
-    color: THEME.sky,
+    color: THEME.textSecondary,
     fontSize: 12,
     fontWeight: '600',
   },
-  presetTextSafe: {
-    color: '#6EE7B7',
-  },
-  presetTextRisk: {
-    color: THEME.roseText,
+  presetPillTextActive: {
+    color: THEME.buttonText,
+    fontWeight: '700',
   },
   checkBtn: {
-    backgroundColor: THEME.emerald,
+    backgroundColor: THEME.buttonBg,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
@@ -544,39 +525,38 @@ const styles = StyleSheet.create({
     opacity: 0.65,
   },
   checkBtnText: {
-    color: THEME.emeraldDark,
+    color: THEME.buttonText,
     fontSize: 15,
     fontWeight: '800',
   },
   wakeupText: {
-    color: THEME.sky,
+    color: THEME.blue,
     fontSize: 12,
     fontWeight: '600',
     textAlign: 'center',
   },
   reopenBtn: {
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 12,
     alignItems: 'center',
   },
   reopenBtnText: {
-    color: THEME.sky,
+    color: THEME.blue,
     fontSize: 12,
     fontWeight: '600',
   },
   errorBanner: {
-    backgroundColor: THEME.roseSoft,
+    backgroundColor: THEME.surface,
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.3)',
+    borderColor: 'rgba(239, 68, 68, 0.45)',
     borderRadius: 10,
     padding: 10,
   },
   errorBannerText: {
-    color: THEME.roseText,
+    color: THEME.crimson,
     fontSize: 12,
     lineHeight: 17,
   },
@@ -598,14 +578,13 @@ const styles = StyleSheet.create({
     height: 26,
     borderRadius: 8,
     backgroundColor: THEME.surfaceInset,
-    borderWidth: 1,
-    borderColor: THEME.border,
+    ...GLOSSY_CARD_BORDER,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
   },
   triggerBadgeText: {
-    color: THEME.emerald,
+    color: THEME.textPrimary,
     fontSize: 11,
     fontWeight: '700',
   },

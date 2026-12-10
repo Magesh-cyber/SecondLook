@@ -1,7 +1,10 @@
 # SecondLook — Solana Pre-Trade Guard
 
 > **Truecaller for Solana tokens on Android & Solana Seeker.**
+> Built during **Dec 1–15, 2026** for the **CoinGecko × Superteam Long Tail Hackathon (Seeker Mobile Apps Track)**.
 > Check any `$TICKER`, tweet, DEX URL, or chart screenshot right from Chrome, X, Telegram, or Notes — powered by CoinGecko Onchain intelligence, Solana RPC authority checks, personal Wallet Memory, and Mobile Wallet Adapter.
+
+- **Live Backend API**: [`https://secondlook-api-k51z.onrender.com`](https://secondlook-api-k51z.onrender.com/health) (`GET /health`)
 
 ---
 
@@ -93,16 +96,24 @@ npm run android
 ```
 
 ### 3. Standalone Release APK (`mobile/`)
-Set `EXPO_PUBLIC_BACKEND_URL=https://<your-service>.onrender.com` in `mobile/.env` and export your keystore variables (`SECONDLOOK_UPLOAD_STORE_FILE`, `SECONDLOOK_UPLOAD_STORE_PASSWORD`, `SECONDLOOK_UPLOAD_KEY_ALIAS`, `SECONDLOOK_UPLOAD_KEY_PASSWORD`), then run:
+Set `EXPO_PUBLIC_BACKEND_URL=https://secondlook-api-k51z.onrender.com` in `mobile/.env` and export your keystore variables (`SECONDLOOK_UPLOAD_STORE_FILE`, `SECONDLOOK_UPLOAD_STORE_PASSWORD`, `SECONDLOOK_UPLOAD_KEY_ALIAS`, `SECONDLOOK_UPLOAD_KEY_PASSWORD`), then run:
 ```powershell
 .\mobile\scripts\build-release-apk.ps1
 ```
 Output APK: `mobile/android/app/build/outputs/apk/release/app-release.apk`.
 
+### 4. Installing the APK on Android / Solana Seeker
+- **Via ADB (USB or wireless debugging)**:
+  ```bash
+  adb install -r app-release.apk
+  ```
+- **Direct device install**: Download `app-release.apk` from the GitHub Release on your Solana Seeker or Android phone, allow installation from the browser/file manager if prompted, and open **SecondLook**.
+
 ---
 
 ## Hackathon Submission Links
 
+- **Live Backend**: `https://secondlook-api-k51z.onrender.com`
 - **Screenshots**: _[Add screenshots from Pixel_7 / Seeker device]_
-- **Demo Video**: _[Add demo video link]_
+- **Demo Video (≤3 minutes)**: _[Add ≤3-minute demo video link]_
 - **GitHub Release APK**: _[Add GitHub Release `app-release.apk` link]_
