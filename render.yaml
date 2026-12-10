@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: secondlook-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_BASE_URL
+        value: https://pro-api.coingecko.com/api/v3
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com

@@ -1,0 +1,41 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Android & signing credentials
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+local.properties
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Expo / Native generated
+node_modules/
+.expo/
+dist/
+web-build/
+/mobile/android/
+/mobile/ios/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local AI agent tooling
+.agents/
+.claude/
+agent/
+skills-lock.json
