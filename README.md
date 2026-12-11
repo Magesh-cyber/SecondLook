@@ -6,7 +6,7 @@
 
 * **Installable Release APK:** [Download `app-release.apk` (`v1.0.0`)](https://github.com/Magesh-cyber/SecondLook/releases/tag/v1.0.0)
 * **Live Backend API:** [`https://secondlook-api-k51z.onrender.com`](https://secondlook-api-k51z.onrender.com/health) (`GET /health`)
-* **Demo Video (≤ 3 minutes):** [Watch Walkthrough](YOUR_DEMO_VIDEO_URL)
+* **Demo Video (≤ 3 minutes):** [Watch Walkthrough](https://www.youtube.com/watch?v=7J9xQhWdWpw)
 * **Verified Devnet Memo Proof:** [`4uvd55x1...4a2dDpbz`](https://explorer.solana.com/tx/4uvd55x1JempTVzJb6UN7SDmgeAXJaHnyxy4MeUcC56bK6dQMAAGUzcQQ2XBzjwMoPRPAsZfxPAPnjkX4a2dDpbz?cluster=devnet)
 
 ---
